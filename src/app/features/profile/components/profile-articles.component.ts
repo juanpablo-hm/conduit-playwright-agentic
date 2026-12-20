@@ -1,4 +1,10 @@
-import { Component, DestroyRef, inject, OnInit } from "@angular/core";
+import {
+  Component,
+  DestroyRef,
+  inject,
+  OnInit,
+  ChangeDetectionStrategy,
+} from "@angular/core";
 import { ActivatedRoute } from "@angular/router";
 import { ArticleListComponent } from "../../article/components/article-list.component";
 import { ProfileService } from "../services/profile.service";
@@ -9,8 +15,8 @@ import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 @Component({
   selector: "app-profile-articles",
   template: `<app-article-list [limit]="10" [config]="articlesConfig" />`,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [ArticleListComponent],
-  standalone: true,
 })
 export default class ProfileArticlesComponent implements OnInit {
   profile!: Profile;

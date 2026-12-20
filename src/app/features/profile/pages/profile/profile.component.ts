@@ -1,4 +1,10 @@
-import { Component, DestroyRef, inject, OnInit } from "@angular/core";
+import {
+  Component,
+  DestroyRef,
+  inject,
+  OnInit,
+  ChangeDetectionStrategy,
+} from "@angular/core";
 import {
   ActivatedRoute,
   Router,
@@ -11,23 +17,14 @@ import { combineLatest, of, throwError } from "rxjs";
 import { UserService } from "../../../../core/auth/services/user.service";
 import { Profile } from "../../models/profile.model";
 import { ProfileService } from "../../services/profile.service";
-import { AsyncPipe, NgIf } from "@angular/common";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 import { FollowButtonComponent } from "../../components/follow-button.component";
 
 @Component({
   selector: "app-profile-page",
   templateUrl: "./profile.component.html",
-  imports: [
-    FollowButtonComponent,
-    NgIf,
-    RouterLink,
-    AsyncPipe,
-    RouterLinkActive,
-    RouterOutlet,
-    FollowButtonComponent,
-  ],
-  standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [FollowButtonComponent, RouterLink, RouterLinkActive, RouterOutlet],
 })
 export class ProfileComponent implements OnInit {
   profile!: Profile;

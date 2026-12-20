@@ -8,44 +8,41 @@
     "build": "ng build",
     "test": "ng test",
     "lint": "ng lint --force",
-    "prepare": "husky install"
+    "prepare": "husky"
   },
   "engines": {
-    "node": "^18.13.0 || ^20.9.0"
+    "node": "^22.22.3 || ^24.15.0 || >=26.0.0"
   },
   "private": true,
   "dependencies": {
-    "@angular/animations": "18.0.0",
-    "@angular/common": "18.0.0",
-    "@angular/compiler": "18.0.0",
-    "@angular/core": "18.0.0",
-    "@angular/forms": "18.0.0",
-    "@angular/platform-browser": "18.0.0",
-    "@angular/platform-browser-dynamic": "18.0.0",
-    "@angular/router": "18.0.0",
-    "@rx-angular/cdk": "18.0.0",
-    "@rx-angular/template": "18.0.0",
-    "marked": "^11.1.0",
+    "@angular/common": "22.3.4",
+    "@angular/compiler": "22.3.4",
+    "@angular/core": "22.3.4",
+    "@angular/forms": "22.3.4",
+    "@angular/platform-browser": "22.3.4",
+    "@angular/router": "22.3.4",
+    "@rx-angular/cdk": "22.1.0",
+    "@rx-angular/template": "22.0.1",
+    "marked": "^18.4.2",
     "rxjs": "^7.4.0",
     "tslib": "^2.3.0",
-    "zone.js": "~0.14.2"
+    "zone.js": "^0.16.4"
   },
   "devDependencies": {
-    "@angular-devkit/build-angular": "^18.0.0",
-    "@angular/cli": "^18.0.0",
-    "@angular/compiler-cli": "18.0.0",
+    "@angular/build": "^22.3.2",
+    "@angular/cli": "^22.3.2",
+    "@angular/compiler-cli": "22.3.4",
     "@types/jasmine": "~4.3.0",
-    "@types/marked": "^6.0.0",
-    "husky": "^8.0.3",
+    "husky": "^9.1.7",
     "jasmine-core": "~4.5.0",
     "karma": "~6.4.1",
-    "karma-chrome-launcher": "~3.1.0",
+    "karma-chrome-launcher": "~3.2.0",
     "karma-coverage": "~2.2.0",
     "karma-jasmine": "~5.1.0",
-    "karma-jasmine-html-reporter": "~2.0.0",
-    "lint-staged": "^15.2.0",
-    "prettier": "^3.1.1",
-    "typescript": "~5.4.0"
+    "karma-jasmine-html-reporter": "~2.3.0",
+    "lint-staged": "^17.7.0",
+    "prettier": "^3.10.3",
+    "typescript": "~6.0.3"
   },
   "lint-staged": {
     "*.{ts,html,css,json,md}": "prettier --write"

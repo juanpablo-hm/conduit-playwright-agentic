@@ -4,14 +4,14 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project overview
 
-**Conduit** is a social blogging app (a Medium.com-style clone) built with Angular 18. It's the RealWorld reference frontend implementation, used as the practice/target application for **Bondar Academy**'s test automation training — students write automated tests (e.g. Cypress/Playwright suites in separate repos) against this app. There are currently no spec files in this repo itself.
+**Conduit** is a social blogging app (a Medium.com-style clone) built with Angular 22. It's the RealWorld reference frontend implementation, used as the practice/target application for **Bondar Academy**'s test automation training — students write automated tests (e.g. Cypress/Playwright suites in separate repos) against this app. There are currently no spec files in this repo itself.
 
 The app talks to a fixed remote API at `https://conduit-api.bondaracademy.com/api` (hardcoded in `src/app/core/interceptors/api.interceptor.ts`) — there is no local backend or `environment.ts` files to swap.
 
 ## Commands
 
 ```bash
-npm install       # install deps (Node ^18.13.0 || ^20.9.0)
+npm install       # install deps (Node ^22.22.3 || ^24.15.0 || >=26.0.0)
 npm start         # ng serve, http://localhost:4200, auto-reload
 npm run build     # ng build, output to dist/angular-conduit
 npm test          # ng test (Karma/Jasmine) — no .spec.ts files exist yet

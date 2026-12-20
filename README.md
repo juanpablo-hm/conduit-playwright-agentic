@@ -46,14 +46,14 @@ Authentication uses a JWT. After login or sign-up, the token is stored in `local
 
 ## Tech stack
 
-- Angular 18 with standalone components (no NgModules) and lazy-loaded routes
+- Angular 22 with standalone components (no NgModules) and lazy-loaded routes
 - RxJS for state and HTTP
 - [marked](https://marked.js.org/) for rendering article Markdown
 - Prettier + lint-staged on pre-commit (Husky)
 
 ## Running the app
 
-Requires Node.js `^18.13.0 || ^20.9.0`.
+Requires Node.js `^22.22.3 || ^24.15.0 || >=26.0.0`.
 
 1. Install dependencies:
 
