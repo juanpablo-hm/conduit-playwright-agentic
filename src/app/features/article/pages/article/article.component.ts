@@ -1,4 +1,10 @@
-import { Component, DestroyRef, inject, OnInit } from "@angular/core";
+import {
+  Component,
+  DestroyRef,
+  inject,
+  OnInit,
+  ChangeDetectionStrategy,
+} from "@angular/core";
 import { FormControl, FormsModule, ReactiveFormsModule } from "@angular/forms";
 import { ActivatedRoute, Router, RouterLink } from "@angular/router";
 import { User } from "../../../../core/auth/user.model";
@@ -7,7 +13,7 @@ import { ArticlesService } from "../../services/articles.service";
 import { CommentsService } from "../../services/comments.service";
 import { UserService } from "../../../../core/auth/services/user.service";
 import { ArticleMetaComponent } from "../../components/article-meta.component";
-import { AsyncPipe, NgClass, NgForOf, NgIf } from "@angular/common";
+import { AsyncPipe, NgClass } from "@angular/common";
 import { MarkdownPipe } from "../../../../shared/pipes/markdown.pipe";
 import { ListErrorsComponent } from "../../../../shared/components/list-errors.component";
 import { ArticleCommentComponent } from "../../components/article-comment.component";
@@ -24,13 +30,13 @@ import { FollowButtonComponent } from "../../../profile/components/follow-button
 @Component({
   selector: "app-article-page",
   templateUrl: "./article.component.html",
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     ArticleMetaComponent,
     RouterLink,
     NgClass,
     FollowButtonComponent,
     FavoriteButtonComponent,
-    NgForOf,
     MarkdownPipe,
     AsyncPipe,
     ListErrorsComponent,
@@ -38,9 +44,7 @@ import { FollowButtonComponent } from "../../../profile/components/follow-button
     ArticleCommentComponent,
     ReactiveFormsModule,
     IfAuthenticatedDirective,
-    NgIf,
   ],
-  standalone: true,
 })
 export default class ArticleComponent implements OnInit {
   article!: Article;

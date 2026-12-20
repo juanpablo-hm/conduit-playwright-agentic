@@ -1,5 +1,10 @@
-import { NgForOf } from "@angular/common";
-import { Component, DestroyRef, inject, OnInit } from "@angular/core";
+import {
+  Component,
+  DestroyRef,
+  inject,
+  OnInit,
+  ChangeDetectionStrategy,
+} from "@angular/core";
 import {
   FormControl,
   FormGroup,
@@ -23,8 +28,8 @@ interface ArticleForm {
 @Component({
   selector: "app-editor-page",
   templateUrl: "./editor.component.html",
-  imports: [ListErrorsComponent, ReactiveFormsModule, NgForOf],
-  standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [ListErrorsComponent, ReactiveFormsModule],
 })
 export default class EditorComponent implements OnInit {
   tagList: string[] = [];

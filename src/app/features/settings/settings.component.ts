@@ -1,4 +1,10 @@
-import { Component, DestroyRef, inject, OnInit } from "@angular/core";
+import {
+  Component,
+  DestroyRef,
+  inject,
+  OnInit,
+  ChangeDetectionStrategy,
+} from "@angular/core";
 import {
   FormControl,
   FormGroup,
@@ -23,8 +29,8 @@ interface SettingsForm {
 @Component({
   selector: "app-settings-page",
   templateUrl: "./settings.component.html",
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [ListErrorsComponent, ReactiveFormsModule],
-  standalone: true,
 })
 export default class SettingsComponent implements OnInit {
   user!: User;
