@@ -16,6 +16,16 @@ External test suites depend on this app's rendered markup. There are **no `data-
 - Prefer purely additive changes (e.g. adding a new attribute) over modifying existing markup.
 - When a change does alter the DOM or routes, call it out explicitly in the summary/PR.
 
+## Claude Code guardrails
+
+`.claude/settings.json` denies, and `.claude/hooks/guard-bash.sh` (a `PreToolUse` hook on Bash) enforces:
+
+- No `git push` to `main`/`master` — including a bare `git push` while on either branch. Work on a feature branch; the user pushes and opens PRs.
+- No `git reset` in any form — ask the user to run it if needed.
+- No access to `.env` / `.env.*` files, via Read/Edit or shell commands.
+
+Don't work around these with other tools or scripts; if a task needs one, stop and ask the user.
+
 ## Commands
 
 ```bash
