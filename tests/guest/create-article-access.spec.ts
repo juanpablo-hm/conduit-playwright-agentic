@@ -15,8 +15,6 @@ test.describe("Create article access", () => {
     await page.goto("/editor");
     await expect(page).toHaveURL("/");
     await expect(page.getByRole("link", { name: "Sign in" })).toBeVisible();
-    await expect(
-      page.getByRole("button", { name: "Publish Article" }),
-    ).toBeHidden();
+    await expect(page.getByRole("button", { name: "Publish Article" })).toBeHidden();
   });
 });
