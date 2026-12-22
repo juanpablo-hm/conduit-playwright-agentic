@@ -16,7 +16,7 @@ The project only has smoke tests. This plan defines what to cover when creating 
 - **Cleanup:** every created article is deleted at the end, even if the test fails (agreed with the project owner).
 - **Scope:** editing and deleting articles belong to a separate plan (agreed with the project owner).
 - **Data:** each test uses a unique title and creates its own article.
-- **Initial feed:** an authenticated user lands on "Your Feed", not "Global Feed". The main flow has to switch tabs.
+- **Initial feed:** the code intends to open "Your Feed" for authenticated users, but the home page actually opens on "Global Feed" (`setListTo("feed")` runs before `isAuthenticated` is updated in `home.component.ts`). The main flow still clicks "Global Feed" explicitly.
 - **Feed position:** existing articles are listed newest first, 10 per page, so the new one is expected on the first page.
 
 ## Test cases

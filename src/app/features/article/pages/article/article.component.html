@@ -1,6 +1,6 @@
 @if (article) {
   <div class="article-page">
-    <div class="banner">
+    <div class="banner" data-testid="article-banner">
       <div class="container">
         <h1>{{ article.title }}</h1>
 
@@ -48,7 +48,7 @@
         <div class="col-md-12">
           <div [innerHTML]="article.body | markdown | async"></div>
 
-          <ul class="tag-list">
+          <ul class="tag-list" data-testid="article-tag-list">
             @for (tag of article.tagList; track tag) {
               <li class="tag-default tag-pill tag-outline">
                 {{ tag }}
