@@ -8,3 +8,7 @@ export function createArticleData() {
     body: `Body ${uniqueId}`,
   };
 }
+
+export function createCommentText() {
+  return `Playwright comment ${randomUUID()}`;
+}
