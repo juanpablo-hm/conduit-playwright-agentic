@@ -1,0 +1,8 @@
+{
+  "overrides": [
+    {
+      "files": ["tests/**/*.ts", "playwright-utils/**/*.ts"],
+      "options": { "printWidth": 320 }
+    }
+  ]
+}
