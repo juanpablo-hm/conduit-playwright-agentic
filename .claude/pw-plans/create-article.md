@@ -1,134 +1,134 @@
 # Coverage Plan: Create article
 
-**Actor:** `user` (autenticado); `guest` solo para los casos de acceso
-**Feature area:** Editor de artículos (`/editor`) → página del artículo → Global Feed
-**Primary goal:** El usuario publica un artículo con dos tags y lo encuentra en el Global Feed.
-**Suggested file:** `tests/user/create-article.spec.ts` (new) y `tests/guest/create-article-access.spec.ts` (new)
-**Existing related tests:** ninguno sobre artículos. `User smoke › Authenticated session is active` ya comprueba que se ve "New Article".
+**Actor:** `user` (authenticated); `guest` only for the access cases
+**Feature area:** Article editor (`/editor`) → article page → Global Feed
+**Primary goal:** The user publishes an article with two tags and finds it in the Global Feed.
+**Suggested file:** `tests/user/create-article.spec.ts` (new) and `tests/guest/create-article-access.spec.ts` (new)
+**Existing related tests:** none about articles. `User smoke › Authenticated session is active` already checks that "New Article" is visible.
 
 ## Context
 
-El proyecto solo tiene pruebas smoke. Este plan define qué cubrir al crear un artículo, para generar después cada test con `pw-new-test`. Al aprobarlo solo se guarda como `.claude/pw-plans/create-article.md`; no se escriben tests ni se cambia la app.
+The project only has smoke tests. This plan defines what to cover when creating an article, so that each test can later be generated with `pw-new-test`.
 
 ## Assumptions
 
-- **Login:** los tests de `user` empiezan en la home con la sesión guardada por `tests/auth.setup.ts`, no con login por la UI (decidido contigo).
-- **Limpieza:** cada artículo creado se borra al terminar, también si el test falla (decidido contigo).
-- **Alcance:** editar y borrar artículos quedan para otro plan (decidido contigo).
-- **Datos:** cada test usa un título único y crea su propio artículo.
-- **Feed inicial:** un usuario autenticado llega a "Your Feed", no a "Global Feed". El flujo principal necesita cambiar de pestaña.
-- **Posición en el feed:** los artículos actuales vienen del más nuevo al más antiguo, 10 por página, así que se espera el nuevo en la primera.
+- **Login:** `user` tests start on the home page with the session saved by `tests/auth.setup.ts`, not with a UI login (agreed with the project owner).
+- **Cleanup:** every created article is deleted at the end, even if the test fails (agreed with the project owner).
+- **Scope:** editing and deleting articles belong to a separate plan (agreed with the project owner).
+- **Data:** each test uses a unique title and creates its own article.
+- **Initial feed:** an authenticated user lands on "Your Feed", not "Global Feed". The main flow has to switch tabs.
+- **Feed position:** existing articles are listed newest first, 10 per page, so the new one is expected on the first page.
 
 ## Test cases
 
 ### Happy path
 
-1. **User can publish an article with two tags and find it in the Global Feed** — flujo completo de tu escenario _(P0)_
-   - Pre: sesión de `user`; título único
+1. **User can publish an article with two tags and find it in the Global Feed** — full parent scenario _(P0)_
+   - Pre: `user` session; unique title
    - Steps:
-     - Desde la home, abrir "New Article"
-     - Llenar título, descripción y body
-     - Añadir dos tags, pulsando Enter después de cada uno
-     - Publicar el artículo
-     - En la página del artículo, volver a la home y abrir "Global Feed"
+     - From the home page, open "New Article"
+     - Fill in title, description and body
+     - Add two tags, pressing Enter after each one
+     - Publish the article
+     - From the article page, go back to the home page and open "Global Feed"
    - Expect:
-     - Antes de publicar, los dos tags aparecen en el editor y el campo de tags queda vacío
-     - Tras publicar, la URL es `/article/<slug>` y se ven el título, el body, los dos tags y el autor
-     - En el Global Feed, la tarjeta con ese título muestra su descripción, autor y dos tags
+     - Before publishing, both tags appear in the editor and the tag field is empty
+     - After publishing, the URL is `/article/<slug>` and the title, body, both tags and author are visible
+     - In the Global Feed, the card with that title shows its description, author and both tags
 
-2. **User can publish an article without tags** — los tags son opcionales _(P1)_ `?`
-   - Pre: sesión de `user`; título único
-   - Steps: llenar título, descripción y body; publicar
-   - Expect: se abre la página del artículo con su título y body, sin tags
+2. **User can publish an article without tags** — tags are optional _(P1)_ `?`
+   - Pre: `user` session; unique title
+   - Steps: fill in title, description and body; publish
+   - Expect: the article page opens with its title and body, and no tags
 
-3. **User sees markdown formatting in the published article** — el body se escribe en markdown _(P1)_
-   - Pre: sesión de `user`; body con un encabezado, una lista y un enlace
-   - Steps: crear y publicar el artículo
-   - Expect: se ven como encabezado, lista y enlace, sin los símbolos de markdown
+3. **User sees markdown formatting in the published article** — the body is written in markdown _(P1)_
+   - Pre: `user` session; body with a heading, a list and a link
+   - Steps: create and publish the article
+   - Expect: they are displayed as a heading, a list and a link, without the markdown symbols
 
 ### Edge cases
 
-4. **User can remove a tag before publishing** — solo se publican los tags que quedan _(P1)_
-   - Pre: sesión de `user`; dos tags añadidos
-   - Steps: quitar el primer tag; publicar
-   - Expect: el tag desaparece del editor; el artículo publicado muestra solo el segundo
+4. **User can remove a tag before publishing** — only the remaining tags are published _(P1)_
+   - Pre: `user` session; two tags added
+   - Steps: remove the first tag; publish
+   - Expect: the tag disappears from the editor; the published article shows only the second one
 
-5. **User can publish a tag typed without pressing Enter** — al publicar se añade el tag pendiente _(P2)_
-   - Pre: sesión de `user`; formulario lleno
-   - Steps: escribir un tag sin pulsar Enter; publicar
-   - Expect: el artículo publicado muestra ese tag
+5. **User can publish a tag typed without pressing Enter** — publishing adds the pending tag _(P2)_
+   - Pre: `user` session; form filled in
+   - Steps: type a tag without pressing Enter; publish
+   - Expect: the published article shows that tag
 
-6. **User cannot add the same tag twice** — el editor ignora duplicados exactos _(P2)_
-   - Pre: sesión de `user` en el editor
-   - Steps: añadir un tag; añadir otra vez el mismo texto
-   - Expect: el tag aparece una sola vez y el campo queda vacío
+6. **User cannot add the same tag twice** — the editor ignores exact duplicates _(P2)_
+   - Pre: `user` session in the editor
+   - Steps: add a tag; add the same text again
+   - Expect: the tag appears only once and the field is empty
 
-7. **User cannot add a blank tag** — se ignoran los tags vacíos o con solo espacios _(P2)_
-   - Pre: sesión de `user` en el editor
-   - Steps: escribir solo espacios en el campo de tags y pulsar Enter; después, añadir un tag válido
-   - Expect: solo aparece el tag válido
+7. **User cannot add a blank tag** — empty or whitespace-only tags are ignored _(P2)_
+   - Pre: `user` session in the editor
+   - Steps: type only spaces in the tag field and press Enter; then add a valid tag
+   - Expect: only the valid tag appears
 
-8. **User creates only one article when double-clicking Publish** — el formulario se bloquea durante el envío _(P2)_
-   - Pre: sesión de `user`; formulario lleno con título único
-   - Steps: hacer doble clic en publicar; ir al Global Feed
-   - Expect: se abre la página del artículo y el feed contiene una sola tarjeta con ese título
+8. **User creates only one article when double-clicking Publish** — the form is disabled while submitting _(P2)_
+   - Pre: `user` session; form filled in with a unique title
+   - Steps: double-click publish; go to the Global Feed
+   - Expect: the article page opens and the feed contains a single card with that title
 
 ### Negative cases
 
-9. **User sees an error when publishing without a title** — campo obligatorio _(P1)_ `?`
-   - Pre: sesión de `user` en el editor
-   - Steps: llenar descripción y body; publicar
-   - Expect: error sobre el título; sigue en el editor, conserva lo escrito y puede volver a publicar
+9. **User sees an error when publishing without a title** — required field _(P1)_ `?`
+   - Pre: `user` session in the editor
+   - Steps: fill in description and body; publish
+   - Expect: an error about the title; the user stays in the editor, keeps the entered text and can publish again
 
-10. **User sees an error when publishing without a description** — campo obligatorio _(P1)_ `?`
-    - Pre / Steps / Expect: igual que el 9, dejando vacía la descripción
+10. **User sees an error when publishing without a description** — required field _(P1)_ `?`
+    - Pre / Steps / Expect: same as case 9, leaving the description empty
 
-11. **User sees an error when publishing without a body** — campo obligatorio _(P1)_ `?`
-    - Pre / Steps / Expect: igual que el 9, dejando vacío el body
+11. **User sees an error when publishing without a body** — required field _(P1)_ `?`
+    - Pre / Steps / Expect: same as case 9, leaving the body empty
 
-12. **User can publish after correcting a validation error** — recuperación tras un rechazo _(P1)_ `?`
-    - Pre: sesión de `user`; error por falta de título
-    - Steps: añadir un título único; publicar
-    - Expect: se abre la página del artículo con los datos escritos
+12. **User can publish after correcting a validation error** — recovery after a rejection _(P1)_ `?`
+    - Pre: `user` session; error caused by a missing title
+    - Steps: add a unique title; publish
+    - Expect: the article page opens with the entered data
 
-13. **User sees an error when the title is already used** — colisión con un artículo propio _(P1)_ `?`
-    - Pre: sesión de `user`; artículo propio ya publicado
-    - Steps: crear otro artículo con el mismo título; publicar
-    - Expect: error sobre el título; sigue en el editor
+13. **User sees an error when the title is already used** — collision with the user's own article _(P1)_ `?`
+    - Pre: `user` session; own article already published
+    - Steps: create another article with the same title; publish
+    - Expect: an error about the title; the user stays in the editor
 
-14. **Guest cannot see the New Article option** — la acción es solo para autenticados _(P1)_
-    - Pre: sin sesión
-    - Steps: abrir la home
-    - Expect: se ven "Sign in" y "Sign up", pero no "New Article"
+14. **Guest cannot see the New Article option** — the action is only for authenticated users _(P1)_
+    - Pre: no session
+    - Steps: open the home page
+    - Expect: "Sign in" and "Sign up" are visible, but "New Article" is not
 
-15. **Guest cannot open the editor by URL** — ruta protegida _(P2)_
-    - Pre: sin sesión, en la home
-    - Steps: abrir `/editor` directamente
-    - Expect: no se muestra el formulario. La app no redirige al login: solo cancela la navegación
+15. **Guest cannot open the editor by URL** — protected route _(P2)_
+    - Pre: no session, on the home page
+    - Steps: open `/editor` directly
+    - Expect: the form is not displayed. The app does not redirect to login: it only cancels the navigation
 
 ## Out of scope
 
-- **Editar y borrar artículos:** otro plan; aquí borrar es solo limpieza.
-- **Credenciales inválidas y registro:** pertenecen a un plan de autenticación.
-- **Errores 500 o de red:** requieren simular la API.
-- **Longitud máxima de los campos:** el frontend no define límites.
-- **HTML malicioso en el body:** lo cubre el sanitizer de Angular; mejor como test unitario.
-- **Paginación y filtro por tag:** pertenecen a un plan del feed.
-- **Que un guest vea el artículo nuevo:** sin sesión, la API devolvió solo los 10 artículos de Bondar Academy. Es posible que cada artículo lo vea solo su autor.
+- **Editing and deleting articles:** separate plan; here deletion is only cleanup.
+- **Invalid credentials and registration:** belong to an authentication plan.
+- **500 or network errors:** require mocking the API.
+- **Maximum field length:** the frontend defines no limits.
+- **Malicious HTML in the body:** covered by Angular's sanitizer; better suited to a unit test.
+- **Pagination and filtering by tag:** belong to a feed plan.
+- **A guest seeing the new article:** without a session, the API returned only the 10 Bondar Academy articles. Each article may be visible only to its author.
 
 ## Open questions
 
-- **Validaciones (9–13):** el editor no valida nada; todo depende de la API, cuyo código no está en este repo. Hay que confirmar qué rechaza y el texto exacto al escribir cada test. Si acepta un campo vacío, ese caso se elimina o se registra como bug.
-- **Artículo sin tags (2):** falta confirmar que la API lo acepta.
-- **Sesión caducada:** por el código, un token inválido podría impedir que la app arranque (`initAuth` en `app.config.ts`). No lo he comprobado; conviene revisarlo en el plan de autenticación.
+- **Validations (9–13):** the editor validates nothing; everything depends on the API, whose code is not in this repo. Confirm what it rejects and the exact message when writing each test. If it accepts an empty field, drop that case or report it as a bug.
+- **Article without tags (2):** still to be confirmed that the API accepts it.
+- **Expired session:** judging by the code, an invalid token could prevent the app from starting (`initAuth` in `app.config.ts`). Not verified; worth reviewing in the authentication plan.
 
 ## Implementation notes
 
-- **Limpieza:** conviene un fixture en `playwright-utils/fixtures/index.ts` que borre los artículos incluso si el test falla.
-- **Quitar un tag (4):** el icono no tiene texto ni rol. Las reglas del proyecto piden añadir un `data-testid`, un cambio solo aditivo en `editor.component.html` que habría que aprobar.
-- **"Global Feed":** es un `<a>` sin `href`, así que no se puede localizar con el rol `link`; hay que usar su texto.
+- **Cleanup:** use a fixture in `playwright-utils/fixtures/index.ts` that deletes the articles even if the test fails.
+- **Removing a tag (4):** the icon has no text or role. The project rules call for adding a `data-testid`, a purely additive change in `editor.component.html` that needs approval.
+- **"Global Feed":** it is an `<a>` without `href`, so it cannot be located with the `link` role; use its text instead.
 
 ## Verification
 
-- Ejecutar cada test nuevo con `npm run test:e2e -- --project=user` (o `--project=guest`).
-- Confirmar que al terminar no quedan artículos de prueba en el Global Feed de la cuenta.
+- Run each new test with `npm run test:e2e -- --project=user` (or `--project=guest`).
+- Confirm that no test articles remain in the account's Global Feed afterwards.
