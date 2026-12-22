@@ -8,7 +8,9 @@
     "build": "ng build",
     "test": "ng test",
     "lint": "ng lint --force",
-    "prepare": "husky"
+    "prepare": "husky",
+    "test:e2e": "playwright test",
+    "test:e2e:ui": "playwright test --ui"
   },
   "engines": {
     "node": "^22.22.3 || ^24.15.0 || >=26.0.0"
@@ -32,7 +34,10 @@
     "@angular/build": "^22.3.2",
     "@angular/cli": "^22.3.2",
     "@angular/compiler-cli": "22.3.4",
+    "@playwright/test": "^1.66.1",
     "@types/jasmine": "~4.3.0",
+    "@types/node": "^26.6.12",
+    "dotenv": "^18.0.10",
     "husky": "^9.1.7",
     "jasmine-core": "~4.5.0",
     "karma": "~6.4.1",
