@@ -48,7 +48,11 @@
                     class="tag-default tag-pill"
                     data-testid="editor-tag-pill"
                   >
-                    <i class="ion-close-round" (click)="removeTag(tag)"></i>
+                    <i
+                      class="ion-close-round"
+                      data-testid="editor-tag-remove-icon"
+                      (click)="removeTag(tag)"
+                    ></i>
                     {{ tag }}
                   </span>
                 }

@@ -10,7 +10,7 @@ The app talks to a fixed remote API at `https://conduit-api.bondaracademy.com/ap
 
 ## The DOM is a public contract
 
-External test suites depend on this app's rendered markup. There are **no `data-test` / `data-cy` / `data-testid` attributes**, so those tests almost certainly select by CSS classes, element structure, visible text, placeholders and URLs. Changing any of these can silently break students' suites even when the app still works.
+External test suites depend on this app's rendered markup. Only a few elements have a `data-testid` attribute (added for the Playwright tests in this repo; there is no `data-test` / `data-cy`), so those tests almost certainly select by CSS classes, element structure, visible text, placeholders and URLs. Changing any of these can silently break students' suites even when the app still works.
 
 - Do not rename/remove CSS classes, restructure templates, change visible text/placeholders, or change route paths unless explicitly asked.
 - Prefer purely additive changes (e.g. adding a new attribute) over modifying existing markup.

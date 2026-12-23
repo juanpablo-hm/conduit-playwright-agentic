@@ -42,7 +42,11 @@ import { AsyncPipe, DatePipe } from "@angular/common";
           </span>
           @if (canModify$ | async) {
             <span class="mod-options">
-              <i class="ion-trash-a" (click)="delete.emit(true)"></i>
+              <i
+                class="ion-trash-a"
+                data-testid="comment-delete-icon"
+                (click)="delete.emit(true)"
+              ></i>
             </span>
           }
         </div>

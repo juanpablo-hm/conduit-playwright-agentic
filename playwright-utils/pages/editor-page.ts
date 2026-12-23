@@ -5,11 +5,6 @@ type ArticleFields = { title?: string; description?: string; body?: string };
 export class EditorPage {
   constructor(private page: Page) {}
 
-  // Has no end check: signed-out users are redirected away from the editor.
-  async openByUrl() {
-    await this.page.goto("/editor");
-  }
-
   // Fills only the given fields. `pendingTag` is typed without pressing Enter.
   async fillArticleForm({ title, description, body, pendingTag }: ArticleFields & { pendingTag?: string }) {
     if (title !== undefined) await this.page.getByRole("textbox", { name: "Article Title" }).fill(title);
@@ -29,9 +24,8 @@ export class EditorPage {
   }
 
   async removeTag(tag: string) {
-    const tagPill = this.page.getByTestId("editor-tag-pill").filter({ hasText: tag });
-    await tagPill.locator("i").click();
-    await expect(tagPill).toBeHidden();
+    await this.page.getByTestId("editor-tag-pill").filter({ hasText: tag }).getByTestId("editor-tag-remove-icon").click();
+    await expect(this.page.getByTestId("editor-tag-pill").filter({ hasText: tag })).toBeHidden();
   }
 
   async publishArticle({ clickCount = 1 }: { clickCount?: number } = {}) {
@@ -50,7 +44,7 @@ export class EditorPage {
   }
 
   async expectValidationError(message: string) {
-    await expect(this.page.getByRole("listitem").filter({ hasText: message })).toBeVisible();
+    await expect(this.page.getByTestId("error-messages-list").getByRole("listitem")).toHaveText(message);
     await expect(this.page).toHaveURL("/editor");
   }
 
