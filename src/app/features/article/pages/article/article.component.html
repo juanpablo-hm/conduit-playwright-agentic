@@ -46,7 +46,10 @@
     <div class="container page">
       <div class="row article-content">
         <div class="col-md-12">
-          <div [innerHTML]="article.body | markdown | async"></div>
+          <div
+            [innerHTML]="article.body | markdown | async"
+            data-testid="article-body"
+          ></div>
 
           <ul class="tag-list" data-testid="article-tag-list">
             @for (tag of article.tagList; track tag) {

@@ -52,6 +52,7 @@
             class="nav-link"
             [routerLink]="['/profile', currentUser.username]"
             routerLinkActive="active"
+            data-testid="header-profile-link"
           >
             @if (currentUser.image) {
               <img [src]="currentUser.image" class="user-pic" />

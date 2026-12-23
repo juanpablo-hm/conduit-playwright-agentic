@@ -7,16 +7,14 @@ export class ArticlePage {
   constructor(private page: Page) {}
 
   async addComment(commentText: string) {
-    const commentField = this.page.getByRole("textbox", { name: "Write a comment..." });
-    await commentField.fill(commentText);
+    await this.page.getByRole("textbox", { name: "Write a comment..." }).fill(commentText);
     await this.page.getByRole("button", { name: "Post Comment" }).click();
-    await expect(commentField).toHaveValue("");
+    await expect(this.page.getByRole("textbox", { name: "Write a comment..." })).toHaveValue("");
   }
 
   async deleteComment(commentText: string) {
-    const comment = this.page.locator("app-article-comment", { hasText: commentText });
-    await comment.locator("i").click();
-    await expect(comment).toBeHidden();
+    await this.page.locator("app-article-comment", { hasText: commentText }).getByTestId("comment-delete-icon").click();
+    await expect(this.page.locator("app-article-comment", { hasText: commentText })).toBeHidden();
   }
 
   async reloadArticle() {
@@ -26,25 +24,23 @@ export class ArticlePage {
 
   // Checks only the given details.
   async expectArticle({ title, authorName, body, tags }: PublishedArticle) {
-    const articleBanner = this.page.getByTestId("article-banner");
-    await expect(articleBanner.getByRole("heading", { level: 1 })).toHaveText(title);
-    if (authorName !== undefined) await expect(articleBanner.getByRole("link", { name: authorName, exact: true })).toBeVisible();
-    if (body !== undefined) await expect(this.page.getByText(body)).toBeVisible();
+    await expect(this.page.getByTestId("article-banner").getByRole("heading", { level: 1 })).toHaveText(title);
+    if (authorName !== undefined) await expect(this.page.getByTestId("article-banner").getByRole("link", { name: authorName, exact: true })).toBeVisible();
+    if (body !== undefined) await expect(this.page.getByTestId("article-body")).toHaveText(body);
     if (tags !== undefined) {
-      const tagItems = this.page.getByTestId("article-tag-list").getByRole("listitem");
-      await expect(tagItems).toHaveCount(tags.length);
+      await expect(this.page.getByTestId("article-tag-list").getByRole("listitem")).toHaveCount(tags.length);
       for (const tag of tags) {
-        await expect(tagItems.getByText(tag, { exact: true })).toBeVisible();
+        await expect(this.page.getByTestId("article-tag-list").getByRole("listitem").getByText(tag, { exact: true })).toBeVisible();
       }
     }
   }
 
   async expectMarkdownContent({ heading, listItems, link }: MarkdownContent) {
-    await expect(this.page.getByRole("heading", { level: 2 })).toHaveText(heading);
+    await expect(this.page.getByTestId("article-body").getByRole("heading", { level: 2 })).toHaveText(heading);
     for (const listItem of listItems) {
-      await expect(this.page.getByRole("listitem").getByText(listItem, { exact: true })).toBeVisible();
+      await expect(this.page.getByTestId("article-body").getByRole("listitem").getByText(listItem, { exact: true })).toBeVisible();
     }
-    await expect(this.page.getByRole("link", { name: link.name, exact: true })).toHaveAttribute("href", link.url);
+    await expect(this.page.getByTestId("article-body").getByRole("link", { name: link.name, exact: true })).toHaveAttribute("href", link.url);
   }
 
   async expectCommentVisible(commentText: string) {

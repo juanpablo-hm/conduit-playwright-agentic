@@ -1,5 +1,5 @@
 @if (errorList) {
-  <ul class="error-messages">
+  <ul class="error-messages" data-testid="error-messages-list">
     @for (error of errorList; track error) {
       <li>{{ error }}</li>
     }

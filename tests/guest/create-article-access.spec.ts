@@ -9,8 +9,8 @@ test.describe("Create article access", () => {
     await pom.headerComponent.expectNavigationLinks({ visible: ["Sign in", "Sign up"], hidden: ["New Article"] });
   });
 
-  test("Guest cannot open the editor by URL", async ({ pom }) => {
-    await pom.editorPage.openByUrl();
+  test("Guest cannot open the editor by URL", async ({ pom, page }) => {
+    await page.goto("/editor");
     await pom.homePage.expectHomeUrl();
     await pom.headerComponent.expectNavigationLinks({ visible: ["Sign in"] });
     await pom.editorPage.expectEditorHidden();

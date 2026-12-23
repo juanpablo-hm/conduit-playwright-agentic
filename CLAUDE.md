@@ -4,13 +4,13 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project overview
 
-**Conduit** is a social blogging app (a Medium.com-style clone) built with Angular 22. It's the RealWorld reference frontend implementation, used as the practice/target application for **Bondar Academy**'s test automation training — students write automated tests (e.g. Cypress/Playwright suites in separate repos) against this app. There are currently no spec files in this repo itself.
+**Conduit** is a social blogging app (a Medium.com-style clone) built with Angular 22. It's the RealWorld reference frontend implementation, used as the practice/target application for **Bondar Academy**'s test automation training — students write automated tests (e.g. Cypress/Playwright suites in separate repos) against this app. This repo also has its own Playwright E2E tests in `tests/`, with page objects, fixtures and helpers in `playwright-utils/`.
 
 The app talks to a fixed remote API at `https://conduit-api.bondaracademy.com/api` (hardcoded in `src/app/core/interceptors/api.interceptor.ts`) — there is no local backend or `environment.ts` files to swap.
 
 ## The DOM is a public contract
 
-External test suites depend on this app's rendered markup. There are **no `data-test` / `data-cy` / `data-testid` attributes**, so those tests almost certainly select by CSS classes, element structure, visible text, placeholders and URLs. Changing any of these can silently break students' suites even when the app still works.
+External test suites depend on this app's rendered markup. Only a few elements have a `data-testid` attribute (added for the Playwright tests in this repo; there is no `data-test` / `data-cy`), so those tests almost certainly select by CSS classes, element structure, visible text, placeholders and URLs. Changing any of these can silently break students' suites even when the app still works.
 
 - Do not rename/remove CSS classes, restructure templates, change visible text/placeholders, or change route paths unless explicitly asked.
 - Prefer purely additive changes (e.g. adding a new attribute) over modifying existing markup.
@@ -32,7 +32,8 @@ Don't work around these with other tools or scripts; if a task needs one, stop a
 npm install       # install deps (Node ^22.22.3 || ^24.15.0 || >=26.0.0)
 npm start         # ng serve, http://localhost:4200, auto-reload
 npm run build     # ng build, output to dist/angular-conduit/browser
-npm test          # ng test (Karma/Jasmine) — no .spec.ts files exist yet
+npm test          # ng test (Karma/Jasmine) — no unit specs exist yet
+npm run test:e2e  # Playwright E2E tests in tests/ (starts the app if it is not running)
 ```
 
 `npm run lint` does not work (no ESLint config, no `lint` target in `angular.json`). Formatting is enforced by Prettier via `lint-staged` on pre-commit (Husky), covering `*.{ts,html,css,json,md}`.
