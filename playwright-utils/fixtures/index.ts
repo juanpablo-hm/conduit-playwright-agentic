@@ -1,14 +1,19 @@
 import { test as base, expect, type Response } from "@playwright/test";
+import { PageManager } from "./page-manager";
 
 // The body is read as soon as the response arrives: it is lost once the page navigates.
 type CreatedResource = { response: Response; body: Promise<any> };
 
 type Fixtures = {
+  pom: PageManager;
   articleCleanup: void;
   commentCleanup: void;
 };
 
 export const test = base.extend<Fixtures>({
+  pom: async ({ page }, use) => {
+    await use(new PageManager(page));
+  },
   // Deletes every article published through the UI, even when the test fails.
   articleCleanup: [
     async ({ page, request }, use) => {

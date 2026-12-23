@@ -1,12 +1,12 @@
-import { test, expect } from "../../playwright-utils/fixtures";
+import { test } from "../../playwright-utils/fixtures";
 
 test.describe("Guest smoke", () => {
-  test.beforeEach(async ({ page }) => {
-    await page.goto("/");
+  test.beforeEach(async ({ pom }) => {
+    await pom.homePage.open();
   });
 
-  test("Home page loads", async ({ page }) => {
-    await expect(page).toHaveURL("/");
-    await expect(page.getByRole("link", { name: "Sign in" })).toBeVisible();
+  test("Home page loads", async ({ pom }) => {
+    await pom.homePage.expectHomeUrl();
+    await pom.headerComponent.expectNavigationLinks({ visible: ["Sign in"] });
   });
 });
