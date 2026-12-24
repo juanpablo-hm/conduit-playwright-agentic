@@ -6,6 +6,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 **Conduit** is a social blogging app (a Medium.com-style clone) built with Angular 22. It's the RealWorld reference frontend implementation, used as the practice/target application for **Bondar Academy**'s test automation training — students write automated tests (e.g. Cypress/Playwright suites in separate repos) against this app. This repo also has its own Playwright E2E tests in `tests/`, with fixtures and helpers in `playwright-utils/`.
 
+Test architecture: plain specs (no Page Object Model). See `.claude/rules/playwright-architecture.md`.
+
 The app talks to a fixed remote API at `https://conduit-api.bondaracademy.com/api` (hardcoded in `src/app/core/interceptors/api.interceptor.ts`) — there is no local backend or `environment.ts` files to swap.
 
 ## The DOM is a public contract

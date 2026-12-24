@@ -5,6 +5,15 @@ paths: [tests/**, playwright-utils/**, playwright.config.ts]
 
 # Playwright Architecture
 
+## Project Decision First
+
+Every project must state its choice in the root `CLAUDE.md`, in a line that starts with `Test architecture:`. That line takes precedence over this file:
+
+- **`POM`** — everything below applies
+- **`plain specs`** — do not create page objects, `PageManager` or the `pom` fixture, and ignore the sections and examples about them. Write native locators directly in the test, and use a helper function only for a long flow repeated across tests. Fixtures, auth setup, directory structure, configuration and hooks still apply
+
+If the line is missing, ask the user which one to use and record the answer before writing or refactoring tests. Do not infer it from the existing code.
+
 ## When to Use What
 
 | Pattern             | When                                                                           | Location                                    |
