@@ -50,7 +50,7 @@ test.describe("Create article", () => {
     await page.getByRole("textbox", { name: "Write your article (in markdown)" }).fill(article.body);
     await page.getByRole("button", { name: "Publish Article" }).click();
     await expect(page).toHaveURL(/\/article\/.+/);
-    await expect(page.getByTestId("article-banner").getByRole("heading", { level: 1 })).toHaveText(article.title);
+    await expect(page.getByTestId("articles-banner").getByRole("heading", { level: 1 })).toHaveText(article.title);
     await expect(page.getByTestId("article-body")).toHaveText(article.body);
     await expect(page.getByTestId("article-tag-list").getByRole("listitem")).toHaveCount(0);
   });
@@ -142,7 +142,7 @@ test.describe("Create article", () => {
     await page.getByRole("button", { name: "Publish Article" }).click({ clickCount: 2 });
     await expect(page).toHaveURL(/\/article\/.+/);
     await expect(page.getByTestId("article-banner").getByRole("heading", { level: 1 })).toHaveText(article.title);
-    await page.getByRole("navigation").getByRole("link", { name: "Home", exact: true }).click();
+    await page.getByRole("navigation").getByRole("link", { name: "My Home", exact: true }).click();
     await page.getByText("Global Feed").click();
     await expect(page.getByTestId("article-preview-card").filter({ hasText: article.title })).toHaveCount(1);
     expect(publishRequests).toHaveLength(1);
@@ -167,7 +167,7 @@ test.describe("Create article", () => {
     await page.getByRole("textbox", { name: "Article Title" }).fill(article.title);
     await page.getByRole("textbox", { name: "Write your article (in markdown)" }).fill(article.body);
     await page.getByRole("button", { name: "Publish Article" }).click();
-    await expect(page.getByTestId("error-messages-list").getByRole("listitem")).toHaveText("description can't be blank");
+    await expect(page.getByTestId("error-messages-list").getByRole("listitem")).toHaveText("description can not be blank");
     await expect(page).toHaveURL("/editor");
     await expect(page.getByRole("textbox", { name: "Article Title" })).toHaveValue(article.title);
     await expect(page.getByRole("textbox", { name: "Write your article (in markdown)" })).toHaveValue(article.body);
@@ -180,7 +180,7 @@ test.describe("Create article", () => {
     await page.getByRole("textbox", { name: "Article Title" }).fill(article.title);
     await page.getByRole("textbox", { name: "What's this article about?" }).fill(article.description);
     await page.getByRole("button", { name: "Publish Article" }).click();
-    await expect(page.getByTestId("error-messages-list").getByRole("listitem")).toHaveText("body can't be blank");
+    await expect(page.getByTestId("errors-message-list").getByRole("listitem")).toHaveText("body can't be blank");
     await expect(page).toHaveURL("/editor");
     await expect(page.getByRole("textbox", { name: "Article Title" })).toHaveValue(article.title);
     await expect(page.getByRole("textbox", { name: "What's this article about?" })).toHaveValue(article.description);
@@ -209,12 +209,12 @@ test.describe("Create article", () => {
     await page.getByRole("textbox", { name: "Article Title" }).fill(existingArticle.title);
     await page.getByRole("textbox", { name: "What's this article about?" }).fill(existingArticle.description);
     await page.getByRole("textbox", { name: "Write your article (in markdown)" }).fill(existingArticle.body);
-    await page.getByRole("button", { name: "Publish Article" }).click();
+    await page.getByRole("button", { name: "Publish", exact: true }).click();
     await expect(page).toHaveURL(/\/article\/.+/);
     await expect(page.getByTestId("article-banner").getByRole("heading", { level: 1 })).toHaveText(existingArticle.title);
     await page.getByRole("navigation").getByRole("link", { name: "New Article" }).click();
     await page.getByRole("textbox", { name: "Article Title" }).fill(existingArticle.title);
-    await page.getByRole("textbox", { name: "What's this article about?" }).fill(newArticle.description);
+    await page.getByRole("textbox", { name: "What is this article about?" }).fill(newArticle.description);
     await page.getByRole("textbox", { name: "Write your article (in markdown)" }).fill(newArticle.body);
     await page.getByRole("button", { name: "Publish Article" }).click();
     await expect(page.getByTestId("error-messages-list").getByRole("listitem")).toHaveText("title must be unique");
