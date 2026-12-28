@@ -1,18 +1,85 @@
-# ![Conduit](logo.png)
+# Page Objects or plain specs? One Playwright suite, written both ways with an AI agent
 
-**Conduit** is a social blogging application (a Medium.com-style clone) built with Angular. It demonstrates a realistic single-page app with user authentication, full CRUD for articles and comments, tags, favorites, following other users, and paginated article feeds.
+I'm Juan Pablo, and this is my test automation project. I took a realistic web app, built a Playwright E2E suite for it with [Claude Code](https://claude.com/claude-code), and wrote the same suite in two ways to see which one works better when an agent writes the tests.
 
-It is based on the [RealWorld](https://github.com/gothinkster/realworld) Angular frontend, adapted to work with the Bondar Academy backend API.
+The app is **Conduit**, a Medium-style blog built with Angular. I didn't write it: it comes from [Bondar Academy](https://www.bondaracademy.com/), based on the [RealWorld](https://github.com/gothinkster/realworld) project. My work here is everything around it: the tests, the CI, the agent setup and the upgrade from Angular 18 to 22.
 
-## Practice project for Bondar Academy
+## Why I did this
 
-This repository is used as a hands-on application for learning and practicing **test automation** at [Bondar Academy](https://www.bondaracademy.com/). Students use it as a realistic, full-featured web app to write and run automated tests against (UI and API).
+The Page Object Model exists so that people don't write and maintain the same locator many times. But when an agent writes the tests, typing is cheap. What is expensive is my time reviewing them.
 
-Explore the available training programs at **https://www.bondaracademy.com/**.
+So my bet was that plain specs would work better: I can read a test from top to bottom and know what it checks, without jumping between classes.
+
+The question comes from Artem Bondar's lesson [Do You Still Need Page Objects?](https://bondaracademy.com/courses/claude-code-for-playwright/lessons/278), which leaves the choice to the reader. Keeping both versions side by side and measuring them was my own idea. If you are new to the pattern, he also explains it in [this article](https://bondaracademy.com/blog/what-is-page-object-model-in-test-automation).
+
+To compare them on real code, I keep the same 18 tests in two branches:
+
+| Branch                                                                                               | Approach                                                       |
+| ---------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
+| [`refactor/pom`](https://github.com/juanpablo-hm/conduit-playwright-agentic/tree/refactor/pom)       | Page Object Model, with a `PageManager` behind a `pom` fixture |
+| [`refactor/no-pom`](https://github.com/juanpablo-hm/conduit-playwright-agentic/tree/refactor/no-pom) | Plain specs, with Playwright locators written inline           |
+
+The `master` branch has the POM version.
+
+## What I found
+
+| Metric                                            | POM     | Plain specs |
+| ------------------------------------------------- | ------- | ----------- |
+| Page objects to read to review one test (average) | 3.2     | **0**       |
+| Test and support files                            | 14      | **9**       |
+| Total lines                                       | 515     | **393**     |
+| Total characters                                  | 22,661  | 22,075      |
+| Lines per test (average)                          | **8.4** | 13.4        |
+| Places that mention the `Publish Article` button  | **6**   | 18          |
+| Places that mention the `article-banner` test id  | **3**   | 11          |
+
+I measured `tests/` and `playwright-utils/`, and counted the page objects used in `beforeEach` too.
+
+- **Plain specs win on review.** With POM I have to read about three classes to know what one test really checks. With plain specs, everything is in the test.
+- **POM wins on changes.** Renaming one button takes 6 edits in one file, against 18 in two. An agent makes those edits quickly, but I still have a bigger diff to review.
+- **It is not less code.** Plain specs have fewer lines, but longer ones. The total size differs by less than 3%.
+- **POM tests are nicer to skim.** They are shorter and read like a description of the flow.
+
+## My conclusion
+
+For a small suite written mostly by agents, I'd choose plain specs, and extract a helper only when a long flow repeats. I'd still use POM if people maintained the tests by hand, or if many specs shared the same screens.
+
+This is one small suite, and most of its tests cover the same feature, so take it as a case study and not as proof. I haven't measured review time or token usage yet.
+
+## How I work with the agent
+
+I use a set of Claude Code skills, in `.claude/skills/`, that cover the whole life of a test. The base set comes from Artem's course, and I added `pw-refactor-out-of-pom` for this comparison (it lives in the `refactor/no-pom` branch):
+
+| Skill                                            | What I use it for                                                |
+| ------------------------------------------------ | ---------------------------------------------------------------- |
+| `pw-init`                                        | Set up Playwright in a new project                               |
+| `pw-coverage-planner`                            | Plan what to cover before writing tests                          |
+| `pw-new-test`, `pw-new-test-cli`                 | Write a test from steps, with or without the source code         |
+| `pw-test-audit`                                  | Check a new test against the project rules                       |
+| `pw-debug-test`, `pw-debug-live`                 | Debug a failing test from its trace, or in a paused live browser |
+| `pw-debug-actions`                               | Debug a test that failed in GitHub Actions                       |
+| `pw-refactor-into-pom`, `pw-refactor-out-of-pom` | Move a suite from one approach to the other                      |
+
+### Breaking the CI on purpose
+
+To try `pw-debug-actions`, I broke six lines in one spec file and pushed them ([#14](https://github.com/juanpablo-hm/conduit-playwright-agentic/pull/14)). Five tests failed, and the agent found the cause of each one from the CI traces.
+
+The sixth line was the interesting one. It never showed up in the CI log, because its test had already stopped at an earlier step. The agent found it by reading the spec, and fixed everything without weakening any assertion.
+
+## Running the tests
+
+You need a Conduit test account, passed as environment variables. Playwright starts the app if it isn't running:
+
+```bash
+npx playwright install chromium
+BASE_URL=http://localhost:4200 USER_EMAIL=<email> USER_PASSWORD=<password> npm run test:e2e
+```
+
+The [Playwright Tests](https://github.com/juanpablo-hm/conduit-playwright-agentic/blob/refactor/no-pom/.github/workflows/playwright.yml) workflow lives in the two comparison branches. It runs the suite on every push to either of them and on their pull requests. It needs the `USER_EMAIL` and `USER_PASSWORD` repository secrets. When a test fails, it uploads the traces in the `test-results` artifact.
 
 ## Backend API
 
-The app talks to the Bondar Academy Conduit API:
+The app talks to a remote API:
 
 ```
 https://conduit-api.bondaracademy.com/api
