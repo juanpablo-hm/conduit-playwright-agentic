@@ -2,7 +2,7 @@ name: Playwright Tests
 
 on:
   push:
-    branches: [refactor/pom, refactor/no-pom]
+    branches: [master, refactor/pom, refactor/no-pom]
   pull_request:
 
 permissions:
