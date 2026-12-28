@@ -6,6 +6,8 @@ The app is **Conduit**, a Medium-style blog built with Angular. I didn't write i
 
 ## Why I did this
 
+I've written something like a thousand automated tests, most of them in testRigor and the rest in MuukTest, and I never used a Page Object Model. Those tools don't have one, and I never missed it. For me, POM was always more theory than practice, so I wanted to try it on real code before having an opinion.
+
 The Page Object Model exists so that people don't write and maintain the same locator many times. But when an agent writes the tests, typing is cheap. What is expensive is my time reviewing them.
 
 So my bet was that plain specs would work better: I can read a test from top to bottom and know what it checks, without jumping between classes.
@@ -42,9 +44,11 @@ I measured `tests/` and `playwright-utils/`, and counted the page objects used i
 
 ## My conclusion
 
-For a small suite written mostly by agents, I'd choose plain specs, and extract a helper only when a long flow repeats. I'd still use POM if people maintained the tests by hand, or if many specs shared the same screens.
+I'd start with plain specs, and let the architecture of the project decide if it needs more. Playwright locators already read almost like plain English, and an agent can handle the repetition, so a page object often adds a layer I have to read through without telling me anything new.
 
-This is one small suite, and most of its tests cover the same feature, so take it as a case study and not as proof. I haven't measured review time or token usage yet.
+I wouldn't discard POM. In a very complex system, or a legacy Selenium suite full of fragile selectors, keeping them in one place can be worth it. It also won on changes here: 6 edits against 18 to rename one button.
+
+I came to this with a bias, since I had always worked without POM. This is also one small suite, so take it as a case study and not as proof. I haven't measured review time or token usage yet.
 
 ## How I work with the agent
 
