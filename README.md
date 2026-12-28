@@ -1,5 +1,7 @@
 # Page Objects or plain specs? One Playwright suite, written both ways with an AI agent
 
+[![Playwright Tests](https://github.com/juanpablo-hm/conduit-playwright-agentic/actions/workflows/playwright.yml/badge.svg?branch=master)](https://github.com/juanpablo-hm/conduit-playwright-agentic/actions/workflows/playwright.yml)
+
 I'm Juan Pablo, and this is my test automation project. I took a realistic web app, built a Playwright E2E suite for it with [Claude Code](https://claude.com/claude-code), and wrote the same suite in two ways to see which one works better when an agent writes the tests.
 
 The app is **Conduit**, a Medium-style blog built with Angular. I didn't write it: it comes from [Bondar Academy](https://www.bondaracademy.com/), based on the [RealWorld](https://github.com/gothinkster/realworld) project. My work here is everything around it: the tests, the CI, the agent setup and the upgrade from Angular 18 to 22.
@@ -79,7 +81,7 @@ npx playwright install chromium
 BASE_URL=http://localhost:4200 USER_EMAIL=<email> USER_PASSWORD=<password> npm run test:e2e
 ```
 
-The [Playwright Tests](https://github.com/juanpablo-hm/conduit-playwright-agentic/blob/refactor/no-pom/.github/workflows/playwright.yml) workflow lives in the two comparison branches. It runs the suite on every push to either of them and on their pull requests. It needs the `USER_EMAIL` and `USER_PASSWORD` repository secrets. When a test fails, it uploads the traces in the `test-results` artifact.
+The [Playwright Tests](.github/workflows/playwright.yml) workflow runs the suite on every push to `master` and to the two comparison branches, and on every pull request. It needs the `USER_EMAIL` and `USER_PASSWORD` repository secrets. When a test fails, it uploads the traces in the `test-results` artifact.
 
 ## Backend API
 
